@@ -3,12 +3,17 @@ import sys
 import os
 from yt_dlp import YoutubeDL
 
+DOWNLOAD_DIR = "downloads"
+
 def download_fb_video(url):
+    # Ensure download directory exists
+    os.makedirs(DOWNLOAD_DIR, exist_ok=True)
+
     # Configure download path and naming format
     # '%(title)s.%(ext)s' saves it as the actual video title from FB
     ydl_opts = {
         'format': 'best',
-        'outtmpl': '%(title)s.%(ext)s',
+        'outtmpl': os.path.join(DOWNLOAD_DIR, '%(title)s.%(ext)s'),
         'quiet': False,
         'no_warnings': True,
     }
